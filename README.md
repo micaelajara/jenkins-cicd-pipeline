@@ -4,7 +4,7 @@ A declarative Jenkins pipeline (Checkout → Setup → Lint → Test → Build �
 
 **Run for real:** built and executed against a local Jenkins instance (2.568.3, workflow-aggregator + git + junit + docker-workflow plugins) before this was written up — this isn't an untested Jenkinsfile sitting in a repo. Latest run, build #5: **SUCCESS**, 25/25 tests passed inside a `python:3.11-slim` container, artifact and JUnit results archived.
 
-## Why this app, not a toy example
+## Why this app:
 
 `app/validators.py` isn't `add(a, b)`. `calculate_order_total()` rejects negative and zero quantity, and negative price, at the input boundary — the exact bug class found live in [`juice-shop-checkout-security`](https://github.com/micaelajara/juice-shop-checkout-security): an API that accepted `quantity: -5` with no validation and honored the resulting negative total all the way through checkout. Same day, same root cause, two different tools: there I found the bug by testing an app that doesn't validate; here I wrote the validation that would have prevented it.
 
